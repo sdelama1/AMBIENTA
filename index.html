@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ambienta · Cotiza tu clóset a medida en Trujillo</title>
+<style>
+:root{--dark:#1F3B3A;--acc:#C8693A;--text:#1E2B2A;--muted:#5E6B6A;--light:#F2F6F5;--line:#D5DEDC;--pull:#2E8B6E;--anx:#B23A48;--mint:#E4EFEC;--sand:#FFF4EC}
+*{box-sizing:border-box}
+body{margin:0;font-feature-settings:'calt' 0;font-family:"Segoe UI",Calibri,system-ui,-apple-system,sans-serif;color:var(--text);background:#FAFBFA}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.logo{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:600;color:var(--dark);letter-spacing:-.5px}
+.logo svg{width:30px;height:30px}
+nav button{border:0;background:none;font:inherit;font-size:15px;padding:9px 16px;border-radius:8px;cursor:pointer;color:var(--muted)}
+nav button.on{background:var(--dark);color:#fff}
+main{max-width:1240px;margin:0 auto;padding:26px 28px 60px}
+.hero h1{font-size:30px;margin:0 0 6px;color:var(--dark)}
+.hero p{margin:0 0 22px;color:var(--muted);font-size:16px;max-width:760px;line-height:1.45}
+.grid{display:grid;grid-template-columns:minmax(360px,1fr) 1.15fr;gap:24px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+.steps{display:flex;gap:8px;margin-bottom:18px}
+.steps span{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.steps span.on{background:var(--acc)}
+label.q{display:block;font-weight:600;margin:16px 0 8px}
+label.q i{color:var(--anx);font-style:normal}
+.opt{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin-bottom:8px;cursor:pointer;transition:.15s}
+.opt:hover{border-color:var(--muted)}
+.opt.sel{border-color:var(--dark);background:var(--light);box-shadow:inset 0 0 0 1px var(--dark)}
+.opt b{display:block;font-size:15px}.opt small{color:var(--muted)}
+.sw{width:26px;height:26px;border-radius:6px;border:1px solid #0002;flex:none}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input[type=text],input[type=number],input[type=tel],select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:15px;background:#fff}
+input:focus,select:focus{outline:2px solid var(--acc);outline-offset:-1px}
+.hint{font-size:13px;color:var(--muted);margin-top:6px}
+.btns{display:flex;gap:10px;margin-top:22px}
+.btn{border:0;border-radius:10px;padding:13px 18px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;background:var(--dark);color:#fff;flex:1}
+.btn.ghost{background:#fff;color:var(--dark);border:1px solid var(--line);flex:none}
+.btn.acc{background:var(--acc)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.drop{border:1.5px dashed var(--line);border-radius:10px;padding:16px;text-align:center;color:var(--muted);cursor:pointer}
+.drop.ok{border-color:var(--pull);color:var(--pull);background:#F1F8F5}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-top:16px;line-height:1.4}
+.check input{margin-top:3px;width:18px;height:18px}
+.viewer{position:relative;background:linear-gradient(#F6F4F0,#ECE8E1);border-radius:14px;overflow:hidden;border:1px solid var(--line);height:470px}
+.viewer canvas{display:block;width:100%;height:100%;cursor:grab}
+.vtag{position:absolute;left:14px;top:12px;background:#fffd;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px}
+.vhelp{position:absolute;right:14px;bottom:12px;font-size:12px;color:var(--muted);background:#fffc;padding:4px 8px;border-radius:6px}
+.price{margin-top:14px;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px}
+.stage{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.stage b{display:block;font-size:20px;color:var(--dark)}
+.stage.z b{color:var(--pull)}
+.stage small{color:var(--muted);font-size:12px}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding:14px 16px;border-radius:10px;background:var(--dark);color:#fff}
+.total b{font-size:26px}
+.ok-ic{width:72px;height:72px;border-radius:50%;background:#D7EFE3;display:grid;place-items:center;margin:4px auto 14px}
+.ok-ic svg{width:36px;height:36px}
+.confirm h2{text-align:center;margin:0 0 10px;color:var(--dark)}
+.confirm ol{line-height:1.6;padding-left:20px}
+.wa{background:#1FA855}
+/* panel */
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi b{font-size:28px;color:var(--dark);display:block}.kpi small{color:var(--muted)}
+.kpi.a b{color:var(--acc)}
+.two{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-bottom:18px}
+.bar{display:flex;align-items:center;gap:10px;margin:8px 0}
+.bar span.l{width:190px;font-size:14px}
+.bar div{height:26px;background:var(--dark);border-radius:6px;color:#fff;font-size:13px;display:flex;align-items:center;padding-left:9px;font-weight:600}
+.bar div.f{background:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{border:1px solid #222;padding:7px 8px;text-align:left}
+th{font-weight:700;background:#fff}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--light)}
+tr.new td{background:#FFF7EE}
+td select{padding:5px;font-size:13px}
+h3{margin:0 0 12px;color:var(--dark)}
+.tools{display:flex;gap:10px;justify-content:flex-end;margin-bottom:10px}
+.tools .btn{flex:none;padding:9px 14px;font-size:14px}
+.modal{position:fixed;inset:0;background:#0006;display:none;align-items:center;justify-content:center;z-index:10}
+.modal.on{display:flex}
+.mbox{background:#fff;border-radius:14px;width:min(980px,94vw);max-height:92vh;overflow:auto;padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.mbox .viewer{height:380px}
+.q2{background:var(--sand);border-left:4px solid var(--acc);padding:10px 12px;border-radius:6px;font-style:italic;margin:10px 0}
+.pill{display:inline-block;padding:3px 9px;border-radius:20px;font-size:12px;background:var(--mint);color:var(--dark);font-weight:600}
+.foot{color:var(--muted);font-size:12.5px;margin-top:10px}
+@media(max-width:900px){.grid,.two,.mbox{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><svg viewBox="0 0 32 32"><rect x="3" y="14" width="26" height="10" rx="3" fill="#C8693A"/><rect x="6" y="8" width="20" height="9" rx="3" fill="#C8693A" opacity=".75"/><rect x="5" y="24" width="3" height="4" fill="#1F3B3A"/><rect x="24" y="24" width="3" height="4" fill="#1F3B3A"/></svg>ambienta</div>
+  <nav><button id="tabC" class="on">Cotizador</button><button id="tabP">Panel del equipo</button></nav>
+</header>
+
+<main>
+<!-- ================= COTIZADOR ================= -->
+<section id="vC">
+  <div class="hero">
+    <h1>Diseña y cotiza tu clóset a medida en Trujillo</h1>
+    <p>Tu clóset ideal en 3D antes de pagar un sol. Olvídate de adelantos del 50 % a ciegas: configura tu espacio en 1 minuto, recibe tu diseño con precio cerrado y paga por etapas según el avance real de tu mueble.</p>
+  </div>
+  <div class="grid">
+    <div class="card" id="formCard">
+      <div class="steps"><span class="on"></span><span></span><span></span></div>
+      <!-- paso 1 -->
+      <div id="p1">
+        <label class="q">1. ¿Qué espacio vamos a transformar? <i>*</i></label>
+        <div class="opt" data-k="tipo" data-v="empotrado"><div><b>Clóset empotrado (de pared a pared)</b><small>Aprovecha al máximo una pared de tu habitación.</small></div></div>
+        <div class="opt" data-k="tipo" data-v="walkin"><div><b>Walk-in clóset (vestidor)</b><small>Un espacio dedicado para tu ropa y calzado.</small></div></div>
+        <div class="opt" data-k="tipo" data-v="ropero"><div><b>Ropero independiente a medida</b><small>Mueble exento diseñado a tu espacio exacto.</small></div></div>
+        <label class="q">2. Medidas aproximadas de tu pared <i>*</i></label>
+        <div class="row">
+          <div><input id="ancho" type="number" step="0.01" min="0.8" max="5" placeholder="Ancho (ej. 2.20)"></div>
+          <div><input id="alto" type="number" step="0.01" min="1.6" max="3" placeholder="Alto (ej. 2.40)"></div>
+        </div>
+        <div class="hint">En metros. No te preocupes si no es exacto: luego rectificamos en tu domicilio sin costo.</div>
+        <div class="btns"><button class="btn" id="n1" disabled>Siguiente →</button></div>
+      </div>
+      <!-- paso 2 -->
+      <div id="p2" hidden>
+        <label class="q">3. Acabado de melamina</label>
+        <div class="opt" data-k="acabado" data-v="roble"><div class="sw" style="background:linear-gradient(135deg,#B98957,#9A6B3E)"></div><div><b>Madera cálida (Roble / Nogal)</b></div></div>
+        <div class="opt" data-k="acabado" data-v="blanco"><div class="sw" style="background:#EEEDE8"></div><div><b>Blanco / Tonos claros</b></div></div>
+        <div class="opt" data-k="acabado" data-v="grafito"><div class="sw" style="background:#3E4346"></div><div><b>Tonos oscuros (Grafito / Gris)</b></div></div>
+        <div class="opt" data-k="acabado" data-v="nodecido"><div class="sw" style="background:repeating-linear-gradient(45deg,#ddd 0 6px,#fff 6px 12px)"></div><div><b>Aún no decido, quiero ver opciones en 3D</b></div></div>
+        <label class="q">4. Prioridad de distribución</label>
+        <div class="opt" data-k="prior" data-v="equilibrado"><div><b>Equilibrado</b><small>Mitad colgado, mitad cajones.</small></div></div>
+        <div class="opt" data-k="prior" data-v="cajones"><div><b>Más cajones y repisas</b><small>Ropa doblada y calzado.</small></div></div>
+        <div class="opt" data-k="prior" data-v="colgar"><div><b>Más espacio para colgar</b><small>Abrigos, camisas, vestidos.</small></div></div>
+        <label class="q">5. Sube una foto de tu pared o el plano (opcional)</label>
+        <div class="drop" id="drop">📷 Toca para adjuntar una foto o plano<input id="file" type="file" accept="image/*,.pdf" hidden></div>
+        <div class="btns"><button class="btn ghost" id="b2">← Atrás</button><button class="btn" id="n2" disabled>Siguiente →</button></div>
+      </div>
+      <!-- paso 3 -->
+      <div id="p3" hidden>
+        <label class="q">6. Nombre completo <i>*</i></label>
+        <input id="nombre" type="text" placeholder="Tu nombre">
+        <label class="q">7. Distrito / urbanización <i>*</i></label>
+        <select id="dist"><option value="">Elige tu urbanización</option></select>
+        <label class="q">8. WhatsApp <i>*</i></label>
+        <input id="wsp" type="tel" placeholder="9XX XXX XXX">
+        <label class="check"><input type="checkbox" id="cons"> Acepto que Ambienta use mis datos solo para enviarme mi diseño 3D y mi cotización, conforme a la Ley N.° 29733. Puedo pedir su eliminación en cualquier momento.</label>
+        <div class="btns"><button class="btn ghost" id="b3">← Atrás</button><button class="btn acc" id="send" disabled>Enviar y recibir mi diseño 3D</button></div>
+      </div>
+      <!-- confirmación -->
+      <div id="p4" hidden class="confirm">
+        <div class="ok-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2E8B6E" stroke-width="3" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h2>¡Listo! Tu solicitud de diseño 3D ya está en cola</h2>
+        <p>Un diseñador de Ambienta revisará las medidas de tu espacio y te escribirá por WhatsApp en menos de 2 horas con:</p>
+        <ol><li>Tu propuesta visual en 3D adaptada a tu pared.</li><li>Tu precio cerrado (sin costos ocultos de instalación ni transporte).</li><li>Tu cronograma de pago por etapas: 0 % de adelanto a ciegas; inicias recién cuando apruebas el diseño y llega el material cortado.</li></ol>
+        <div class="btns"><button class="btn wa" onclick="alertBox()">Escríbenos por WhatsApp →</button></div>
+        <div class="btns"><button class="btn ghost" style="flex:1" id="again">Hacer otra cotización</button></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="viewer" id="vMain"><div class="vtag" id="tagMain">Vista previa 3D</div><div class="vhelp">Arrastra para girar · rueda para acercar</div></div>
+      <div class="price" id="priceBox"></div>
+      <div class="total"><span>Precio cerrado referencial</span><b id="tot">—</b></div>
+      <div class="foot">El precio final se confirma tras la visita de rectificación. Incluye planchas, herrajes, transporte e instalación.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PANEL ================= -->
+<section id="vP" hidden>
+  <div class="hero"><h1>Panel del equipo</h1><p>Registros del cotizador, embudo AARRR y cohortes. Aquí trabaja el backstage: el equipo prepara cada 3D, coordina la visita y actualiza el estado.</p></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="two">
+    <div class="card"><h3>Embudo del MVP</h3><div id="funnel"></div></div>
+    <div class="card"><h3>Cohortes por semana de registro</h3><div id="coh"></div><div class="foot">E1 respondió y recibió 3D · E2 revisó el 3D · E3 compromiso (visita, Yape o firma).</div></div>
+  </div>
+  <div class="card">
+    <div class="tools"><button class="btn ghost" id="csv">Exportar CSV</button><button class="btn ghost" id="reset">Restablecer datos</button></div>
+    <h3>Registros del cotizador</h3>
+    <div style="overflow:auto"><table id="tbl"></table></div>
+    <div class="foot">Contactos enmascarados (Ley N.° 29733). Haz clic en una fila para ver su 3D, su cotización y la entrevista.</div>
+  </div>
+</section>
+</main>
+
+<div class="modal" id="modal"><div class="mbox">
+  <div><div class="viewer" id="vModal"><div class="vtag" id="tagModal"></div><div class="vhelp">Arrastra para girar</div></div><div class="price" id="priceModal"></div></div>
+  <div id="mInfo"></div>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// ============ DATOS ============
+const URBS=["El Golf","California","Víctor Larco","San Andrés","La Merced","Las Quintanas","Primavera","El Recreo","Covicorti","San Isidro","Centro de Trujillo","Otra"];
+const ESTADOS=["Nuevo: preparar 3D","3D y precio enviado","3D enviado, en consulta","Visita de rectificación agendada","Ficha técnica firmada","Sin respuesta por WhatsApp"];
+const SEED=[
+ {id:"w8K2p9L",sem:1,tipo:"empotrado",ancho:2.20,alto:2.40,acabado:"roble",prior:"equilibrado",foto:"Sí",ini:"V. M.",urb:"El Golf",wsp:"948 *** ***",estado:"Visita de rectificación agendada",ent:"ENT-01",precio:2450,e:[1,1,1,1],
+  hizo:"Pagó una reserva de S/ 50 por Yape y agendó la visita de rectificación.",q:"En dos talleres de Trujillo Centro me pidieron 50 % adelantado solo con un dibujo en papel. Ver mi clóset en 3D con mis medidas exactas y pagar por avances me dio tranquilidad."},
+ {id:"m4R7x1Q",sem:1,tipo:"empotrado",ancho:1.85,alto:2.35,acabado:"blanco",prior:"cajones",foto:"No",ini:"C. P.",urb:"California",wsp:"987 *** ***",estado:"3D y precio enviado",ent:"ENT-03",precio:1980,e:[1,1,1,1],
+  hizo:"Solicitó la visita para rectificar zócalo y altura.",q:"Yo medí con wincha nomás y me daba miedo fallar por el zócalo del cuarto y perder plata."},
+ {id:"n9T5v3B",sem:1,tipo:"walkin",ancho:2.80,alto:2.50,acabado:"grafito",prior:"colgar",foto:"Sí (plano)",ini:"A. S.",urb:"Víctor Larco",wsp:"944 *** ***",estado:"Ficha técnica firmada",ent:"ENT-02",precio:3680,e:[1,1,1,1],
+  hizo:"Pidió ajustar la zapatera y firmó la ficha técnica con el cronograma 0 / 40 / 40 / 20.",q:"Por Facebook me cotizaban rápido, pero si pedías un cambio a mitad del armado te querían cobrar extra. Aquí todo quedó cerrado en el 3D antes de fabricar."},
+ {id:"p2J8c6Z",sem:1,tipo:"ropero",ancho:1.60,alto:2.10,acabado:"roble",prior:"equilibrado",foto:"No",ini:"J. L. V.",urb:"San Andrés",wsp:"965 *** ***",estado:"3D y precio enviado",ent:"ENT-06",precio:1550,e:[1,1,1,0],
+  hizo:"Pospuso la decisión a fin de mes y preguntó si podía pagar con tarjeta (POS).",q:"Solo quiero ver si lo pago con transferencia/Yape o si aceptan tarjeta con POS."},
+ {id:"k7F1d4H",sem:1,tipo:"empotrado",ancho:2.40,alto:2.45,acabado:"nodecido",prior:"cajones",foto:"Sí",ini:"L. F.",urb:"La Merced",wsp:"951 *** ***",estado:"Visita de rectificación agendada",ent:"ENT-04",precio:2790,e:[1,1,1,1],
+  hizo:"Comparó dos renders (oscuro y blanco) y agendó visita con muestrario.",q:"Poder ver cómo cambia el cuarto con madera oscura versus blanco antes de mandar a cortar nos evitó un error carísimo."},
+ {id:"q3W6y8N",sem:1,tipo:"empotrado",ancho:2.00,alto:2.40,acabado:"blanco",prior:"equilibrado",foto:"No",ini:"D. A.",urb:"El Golf",wsp:"949 *** ***",estado:"Sin respuesta por WhatsApp",ent:"",precio:null,e:[1,0,0,0]},
+ {id:"r5M9z2P",sem:2,tipo:"walkin",ancho:2.60,alto:2.45,acabado:"roble",prior:"equilibrado",foto:"Sí",ini:"F. C.",urb:"Las Quintanas",wsp:"976 *** ***",estado:"Visita de rectificación agendada",ent:"ENT-05",precio:3350,e:[1,1,1,1],
+  hizo:"Pidió agregar un maletero y agendó la visita con su pareja.",q:"Mi esposo no quería mandar hacer mueble porque en su dpto anterior le entregaron otro tono de madera. Al ver el código exacto en el 3D aceptó al toque."},
+ {id:"b6L3t8V",sem:2,tipo:"empotrado",ancho:1.95,alto:2.38,acabado:"blanco",prior:"colgar",foto:"Sí",ini:"R. S.",urb:"Primavera",wsp:"942 *** ***",estado:"3D y precio enviado",ent:"ENT-07",precio:2150,e:[1,1,1,0],
+  hizo:"Pidió ajustes, pero sigue comparando con un maestro del barrio S/ 250 más barato.",q:"El 3D se ve bien profesional, pero un maestro del barrio me cobra S/ 250 menos. ¿Qué garantía me dan ustedes en las correderas telescópicas?"},
+ {id:"t1Y4n7C",sem:2,tipo:"empotrado",ancho:2.15,alto:2.40,acabado:"roble",prior:"cajones",foto:"No",ini:"C. O.",urb:"El Recreo",wsp:"983 *** ***",estado:"Sin respuesta por WhatsApp",ent:"",precio:null,e:[1,0,0,0]},
+ {id:"h9D2x5K",sem:2,tipo:"ropero",ancho:1.50,alto:2.05,acabado:"blanco",prior:"equilibrado",foto:"No",ini:"M. A. H.",urb:"Covicorti",wsp:"956 *** ***",estado:"3D y precio enviado",ent:"",precio:null,e:[1,1,0,0]},
+ {id:"v4G8m1S",sem:2,tipo:"empotrado",ancho:2.30,alto:2.42,acabado:"grafito",prior:"equilibrado",foto:"Sí",ini:"P. Z.",urb:"San Isidro",wsp:"947 *** ***",estado:"3D enviado, en consulta",ent:"",precio:null,e:[1,1,0,0]},
+];
+const TIPO={empotrado:"Clóset empotrado",walkin:"Walk-in clóset",ropero:"Ropero independiente"};
+const ACAB={roble:"Roble",blanco:"Blanco",grafito:"Grafito",nodecido:"Por definir"};
+const PRIO={equilibrado:"Equilibrado",cajones:"Más cajones",colgar:"Más espacio para colgar"};
+let DB;
+function load(){try{DB=JSON.parse(localStorage.getItem("ambienta_db"))}catch(e){} if(!DB)DB=JSON.parse(JSON.stringify(SEED));}
+function save(){try{localStorage.setItem("ambienta_db",JSON.stringify(DB))}catch(e){}}
+load();
+
+// ============ PRECIO ============
+// Tarifa calibrada con las 7 cotizaciones del MVP (S/ por m² de frente)
+function precio(c){ if(!c.ancho||!c.alto)return null;
+  const rate=c.tipo==="walkin"?515:462; const f={blanco:.98,roble:1,grafito:1.02,nodecido:1}[c.acabado||"roble"];
+  return Math.round(c.ancho*c.alto*rate*f/10)*10; }
+const soles=v=>"S/ "+v.toLocaleString("es-PE");
+function stages(el,total){ const s=[[0,"al aprobar el diseño"],[40,"con planchas cortadas"],[40,"con estructura armada"],[20,"en la entrega"]];
+  el.innerHTML=s.map(([p,t],i)=>`<div class="stage ${i?"":"z"}"><b>${p} %</b><small>${total?soles(Math.round(total*p/100)):"—"}<br>${t}</small></div>`).join(""); }
+
+// ============ 3D ============
+function woodTex(base,dark){const c=document.createElement("canvas");c.width=256;c.height=512;const g=c.getContext("2d");g.fillStyle=base;g.fillRect(0,0,256,512);
+  for(let i=0;i<90;i++){g.strokeStyle=dark;g.globalAlpha=.08+Math.random()*.12;g.lineWidth=1+Math.random()*2.5;g.beginPath();let x=Math.random()*256;g.moveTo(x,0);
+    for(let y=0;y<=512;y+=32){x+=Math.sin(y/60+i)*2.2;g.lineTo(x,y)}g.stroke();}
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;}
+const MATS={};
+function mat(a){ if(MATS[a])return MATS[a];
+  let m; if(a==="blanco")m=new THREE.MeshStandardMaterial({color:0xF1F0EB,roughness:.55});
+  else if(a==="grafito")m=new THREE.MeshStandardMaterial({color:0x40464A,roughness:.5});
+  else m=new THREE.MeshStandardMaterial({map:woodTex("#B48552","#6B4422"),roughness:.65});
+  return MATS[a]=m;}
+const metal=new THREE.MeshStandardMaterial({color:0xB8BCC0,metalness:.8,roughness:.3});
+const clothC=[0x9DB4C0,0xC9A27E,0x6B7F6A,0xE2D6C3,0x8C5E58,0x3D4C5E,0xD9B8A0];
+
+function makeViewer(host){
+  const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(Math.min(2,devicePixelRatio));
+  r.shadowMap.enabled=true; host.appendChild(r.domElement);
+  const sc=new THREE.Scene(); const cam=new THREE.PerspectiveCamera(38,1,.05,60);
+  sc.add(new THREE.HemisphereLight(0xffffff,0xC9BFAF,.75));
+  const d=new THREE.DirectionalLight(0xffffff,.75);d.position.set(2.5,4,4);d.castShadow=true;d.shadow.mapSize.set(1024,1024);sc.add(d);
+  const fill=new THREE.PointLight(0xfff1dd,.35);fill.position.set(0,1.8,1.5);sc.add(fill);
+  const room=new THREE.Group();sc.add(room); const model=new THREE.Group();sc.add(model);
+  const V={r,sc,cam,model,room,yaw:-.35,pitch:.12,dist:5,host,target:new THREE.Vector3(0,1.2,0)};
+  let drag=null; r.domElement.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY];r.domElement.setPointerCapture(e.pointerId)});
+  r.domElement.addEventListener("pointermove",e=>{if(!drag)return;V.yaw-=(e.clientX-drag[0])*.008;V.pitch=Math.max(-.05,Math.min(.6,V.pitch+(e.clientY-drag[1])*.005));drag=[e.clientX,e.clientY];render(V)});
+  r.domElement.addEventListener("pointerup",()=>drag=null);
+  r.domElement.addEventListener("wheel",e=>{e.preventDefault();V.dist=Math.max(2.2,Math.min(9,V.dist*(1+e.deltaY*.001)));render(V)},{passive:false});
+  new ResizeObserver(()=>render(V)).observe(host); return V;}
+function render(V){const w=V.host.clientWidth,h=V.host.clientHeight;if(!w)return;V.r.setSize(w,h,false);V.cam.aspect=w/h;V.cam.updateProjectionMatrix();
+  const t=V.target;V.cam.position.set(t.x+V.dist*Math.sin(V.yaw)*Math.cos(V.pitch),t.y+V.dist*Math.sin(V.pitch),t.z+V.dist*Math.cos(V.yaw)*Math.cos(V.pitch));V.cam.lookAt(t);V.r.render(V.sc,V.cam);}
+function box(g,w,h,d,x,y,z,m,cast=true){const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x,y,z);b.castShadow=cast;b.receiveShadow=true;g.add(b);return b;}
+
+// Construye un bloque de clóset sobre una pared (origen en el centro inferior del frente)
+function unit(g,W,H,D,m,prior,opts={}){
+  const T=.018; const plinth=opts.feet?.0:.08;
+  box(g,T,H,D,-W/2+T/2,H/2,-D/2,m); box(g,T,H,D,W/2-T/2,H/2,-D/2,m);
+  box(g,W,T,D,0,H-T/2,-D/2,m); box(g,W,T,D,0,plinth+T/2,-D/2,m); box(g,W,H,.006,0,H/2,-D+.003,m);
+  if(plinth)box(g,W,plinth,.02,0,plinth/2,-.04,m);
+  const n=Math.max(2,Math.round(W/.62)); const mw=(W-T)/n;
+  let kinds=[]; for(let i=0;i<n;i++){ if(prior==="cajones")kinds.push(i%2===0?"caj":"rep");
+    else if(prior==="colgar")kinds.push(i===n-1&&n>2?"caj":"col"); else kinds.push(i%2===0?"col":"caj"); }
+  if(prior==="equilibrado"&&n===2)kinds=["col","caj"];
+  const top=H-.42; box(g,W-2*T,T,D-.01,0,top,-D/2,m); // maletero
+  for(let i=0;i<n;i++){const x0=-W/2+T/2+mw*i, cx=x0+mw/2; if(i>0)box(g,T,top-plinth,D-.01,x0,plinth+(top-plinth)/2,-D/2,m);
+    const k=kinds[i], y0=plinth+T;
+    if(k==="col"){ const rod=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,mw-.04,12),metal);rod.rotation.z=Math.PI/2;rod.position.set(cx,top-.07,-D/2);g.add(rod);
+      const cnt=Math.max(3,Math.floor(mw/.075));for(let j=0;j<cnt;j++){const len=.7+((j*37)%5)*.12;const c=new THREE.Mesh(new THREE.BoxGeometry(.03,len,D*.72),new THREE.MeshStandardMaterial({color:clothC[(j+i)%clothC.length],roughness:.9}));
+        c.position.set(cx-mw/2+.06+j*(mw-.1)/Math.max(1,cnt-1),top-.09-len/2,-D/2);c.castShadow=true;g.add(c);}
+      if(prior!=="colgar"){const sh=y0+.32;box(g,mw-T,T,D-.02,cx,sh,-D/2,m);}
+    } else if(k==="caj"){ const nd=4, dh=.2; for(let j=0;j<nd;j++){const y=y0+.02+j*(dh+.012)+dh/2;box(g,mw-.03,dh,.02,cx,y,-.02,m);
+        box(g,Math.min(.18,mw*.4),.012,.02,cx,y+dh*.25,0.002,metal);}
+      const sy=y0+nd*(dh+.012)+.03; let y=sy; while(y<top-.3){box(g,mw-T,T,D-.02,cx,y,-D/2,m);
+        const fold=new THREE.Mesh(new THREE.BoxGeometry(mw*.6,.09,D*.55),new THREE.MeshStandardMaterial({color:clothC[(i*3+Math.round(y*10))%clothC.length],roughness:.95}));fold.position.set(cx,y+.055,-D/2);g.add(fold);y+=.34;}
+    } else { let y=y0+.3; while(y<top-.15){box(g,mw-T,T,D-.02,cx,y,-D/2,m);
+        if(y<y0+.5){for(let s=0;s<Math.floor(mw/.16);s++){box(g,.1,.07,.25,cx-mw/2+.1+s*.15,y+.045,-D/2,new THREE.MeshStandardMaterial({color:s%2?0x2F2F2F:0x8A5A3B}))}}
+        else{const fold=new THREE.Mesh(new THREE.BoxGeometry(mw*.55,.1,D*.5),new THREE.MeshStandardMaterial({color:clothC[(i+Math.round(y*7))%clothC.length],roughness:.95}));fold.position.set(cx,y+.06,-D/2);g.add(fold);}
+        y+=.36;} }
+  }
+  if(opts.doors){ // puertas corredizas semiabiertas
+    const dm=m.clone();dm.transparent=true;dm.opacity=.92; box(g,W/2,H-plinth-.03,.02,-W/4-W*.12,plinth+(H-plinth)/2,.012,dm); }
+}
+function build(V,c){
+  while(V.model.children.length)V.model.remove(V.model.children[0]); while(V.room.children.length)V.room.remove(V.room.children[0]);
+  const W=+c.ancho||2.2, H=+c.alto||2.4, D=.6, m=mat(c.acabado||"roble"), wallM=new THREE.MeshStandardMaterial({color:0xF4F1EC,roughness:1});
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(14,14),new THREE.MeshStandardMaterial({color:0xD9CDBB,roughness:.95}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;V.room.add(floor);
+  const back=new THREE.Mesh(new THREE.PlaneGeometry(14,4),wallM);back.position.set(0,2,-D-.002);back.receiveShadow=true;V.room.add(back);
+  const g=new THREE.Group();
+  if(c.tipo==="walkin"){ unit(g,W,H,D,m,c.prior||"equilibrado");
+    const side=new THREE.Group(); const SW=Math.min(1.6,W*.6); unit(side,SW,H,D,m,"cajones"); side.rotation.y=Math.PI/2; side.position.set(-W/2+0.0,0,-D+SW/2+D); g.add(side);
+    const sideWall=new THREE.Mesh(new THREE.PlaneGeometry(4,4),wallM);sideWall.rotation.y=Math.PI/2;sideWall.position.set(-W/2-D-.002,2,1);V.room.add(sideWall);
+    const isl=new THREE.Group(); box(isl,.9,.8,.5,0,.4,0,m); box(isl,.92,.02,.52,0,.81,0,new THREE.MeshStandardMaterial({color:0xF7F5F0,roughness:.3})); isl.position.set(.35,0,1.45); g.add(isl);
+  } else if(c.tipo==="ropero"){ unit(g,W,H,D,m,c.prior||"equilibrado",{doors:true}); g.position.z=-.05;
+    [[-W/2+.05,.05],[W/2-.05,.05],[-W/2+.05,-D+.05],[W/2-.05,-D+.05]].forEach(([x,z])=>box(g,.04,.06,.04,x,-.03,z,metal)); g.position.y=.06;
+  } else { unit(g,W,H,D,m,c.prior||"equilibrado",{doors:true});
+    const sideM=new THREE.Mesh(new THREE.PlaneGeometry(4,4),wallM);sideM.rotation.y=Math.PI/2;sideM.position.set(-W/2-.002,2,1);V.room.add(sideM);
+    const sideR=new THREE.Mesh(new THREE.PlaneGeometry(4,4),wallM);sideR.rotation.y=-Math.PI/2;sideR.position.set(W/2+.002,2,1);V.room.add(sideR); }
+  V.model.add(g); V.yaw=c.tipo==="walkin"?.55:-.35; V.target.set(c.tipo==="walkin"?-.2:0,H*.48,c.tipo==="walkin"?.2:-.25); V.dist=Math.max(3.4,W*1.55+1.6); render(V);
+}
+
+// ============ COTIZADOR ============
+const C={tipo:"empotrado",ancho:"",alto:"",acabado:"roble",prior:"equilibrado",foto:"No"};
+const VM=makeViewer(document.getElementById("vMain"));
+const sel=(k,v)=>{document.querySelectorAll(`.opt[data-k=${k}]`).forEach(o=>o.classList.toggle("sel",o.dataset.v===v))};
+document.querySelectorAll(".opt").forEach(o=>o.onclick=()=>{C[o.dataset.k]=o.dataset.v;sel(o.dataset.k,o.dataset.v);upd()});
+["tipo","acabado","prior"].forEach(k=>sel(k,C[k])); C.tipo=null; sel("tipo","");
+const $=id=>document.getElementById(id);
+URBS.forEach(u=>$("dist").insertAdjacentHTML("beforeend",`<option>${u}</option>`));
+function upd(){C.ancho=parseFloat($("ancho").value)||"";C.alto=parseFloat($("alto").value)||"";
+  $("n1").disabled=!(C.tipo&&C.ancho>=.8&&C.alto>=1.6); $("n2").disabled=false;
+  $("send").disabled=!($("nombre").value.trim().length>2&&$("dist").value&&$("wsp").value.replace(/\D/g,"").length>=9&&$("cons").checked);
+  const v={...C,tipo:C.tipo||"empotrado",ancho:C.ancho||2.2,alto:C.alto||2.4}; build(VM,v);
+  $("tagMain").textContent=`${TIPO[v.tipo]} · ${v.ancho.toFixed(2)} × ${v.alto.toFixed(2)} m · ${ACAB[v.acabado]}`;
+  const p=C.ancho&&C.alto&&C.tipo?precio(v):null; $("tot").textContent=p?soles(p):"Completa tus medidas"; stages($("priceBox"),p);}
+["ancho","alto","nombre","wsp"].forEach(i=>$(i).addEventListener("input",upd)); $("dist").onchange=upd; $("cons").onchange=upd;
+const go=n=>{[1,2,3,4].forEach(i=>$("p"+i).hidden=i!==n);document.querySelectorAll(".steps span").forEach((s,i)=>s.classList.toggle("on",i<Math.min(n,3)))};
+$("n1").onclick=()=>go(2);$("n2").onclick=()=>go(3);$("b2").onclick=()=>go(1);$("b3").onclick=()=>go(2);
+$("drop").onclick=()=>$("file").click();$("file").onchange=e=>{if(e.target.files[0]){C.foto="Sí";$("drop").classList.add("ok");$("drop").textContent="✓ "+e.target.files[0].name}};
+$("send").onclick=()=>{const n=$("nombre").value.trim().split(/\s+/);const id=Math.random().toString(36).slice(2,9);
+  DB.push({id,sem:3,tipo:C.tipo,ancho:C.ancho,alto:C.alto,acabado:C.acabado,prior:C.prior,foto:C.foto,ini:n.map(x=>x[0].toUpperCase()+".").join(" "),urb:$("dist").value,
+    wsp:$("wsp").value.replace(/\D/g,"").slice(0,3)+" *** ***",estado:"Nuevo: preparar 3D",ent:"",precio:precio(C),e:[1,0,0,0],nuevo:true});save();go(4);};
+$("again").onclick=()=>{["ancho","alto","nombre","wsp"].forEach(i=>$(i).value="");$("dist").value="";$("cons").checked=false;C.tipo=null;sel("tipo","");C.foto="No";$("drop").classList.remove("ok");$("drop").textContent="📷 Toca para adjuntar una foto o plano";go(1);upd();};
+function alertBox(){ $("p4").querySelector("p").insertAdjacentHTML("afterend",'<div class="q2" style="font-style:normal">En la versión publicada, este botón abre el chat de WhatsApp del equipo con tu número de solicitud.</div>'); }
+
+// ============ PANEL ============
+function panel(){
+  const N=DB.length, r1=DB.filter(x=>x.e[1]).length, r2=DB.filter(x=>x.ent).length, aha=DB.filter(x=>x.e[3]).length, fr=DB.filter(x=>/firmada/.test(x.estado)||x.ent==="ENT-01").length;
+  const tk=DB.filter(x=>x.ent&&x.precio).map(x=>x.precio); const avg=tk.length?Math.round(tk.reduce((a,b)=>a+b)/tk.length):0;
+  $("kpis").innerHTML=[[N,"registros en el cotizador"],[r1,"respondieron y recibieron 3D"],[r2,"entrevistas MVP"],[aha,"Momento Aha (visita o firma)"],[fr,"fricción financiera real","a"]]
+    .map(([v,t,c])=>`<div class="kpi ${c||""}"><b>${v}</b><small>${t}</small></div>`).join("");
+  const F=[["Registros",N],["Respondieron y recibieron 3D",r1],["Entrevistados con su precio",r2],["Momento Aha",aha],["Yape o ficha firmada",fr]];
+  $("funnel").innerHTML=F.map(([t,v],i)=>`<div class="bar"><span class="l">${t}</span><div class="${i===4?"f":""}" style="width:${Math.max(8,v/N*100)*0.62}%">${v} · ${Math.round(v/N*100)} %</div></div>`).join("")+
+    `<div class="foot">Ticket promedio cotizado: <b>${soles(avg)}</b> · rango ${soles(Math.min(...tk))} a ${soles(Math.max(...tk))}</div>`;
+  const sems=[...new Set(DB.map(x=>x.sem))].sort(); const lab={1:"C1 · primera semana",2:"C2 · segunda semana",3:"C3 · nuevos"};
+  $("coh").innerHTML="<table><tr><th>Cohorte</th><th>n</th><th>E1</th><th>E2</th><th>E3</th></tr>"+sems.map(s=>{const g=DB.filter(x=>x.sem===s),n=g.length;
+    return `<tr><td>${lab[s]}</td><td>${n}</td>`+[1,2,3].map(k=>{const v=g.filter(x=>x.e[k]).length;return `<td>${v} (${Math.round(v/n*100)} %)</td>`}).join("")+"</tr>"}).join("")+"</table>";
+  $("tbl").innerHTML="<tr><th>ID</th><th>Entrevista</th><th>Contacto</th><th>Tipo</th><th>Medidas (m)</th><th>Acabado</th><th>Foto</th><th>Urbanización</th><th>Precio</th><th>Estado</th></tr>"+
+   DB.map((x,i)=>`<tr class="click ${x.nuevo?"new":""}" data-i="${i}"><td>${x.id}</td><td>${x.ent||"—"}</td><td>${x.ini}<br><small>${x.wsp}</small></td><td>${TIPO[x.tipo]}</td><td>${(+x.ancho).toFixed(2)} × ${(+x.alto).toFixed(2)}</td><td>${ACAB[x.acabado]}</td><td>${x.foto}</td><td>${x.urb}</td><td>${x.precio?soles(x.precio):"—"}</td>
+   <td><select data-s="${i}">${ESTADOS.map(e=>`<option ${e===x.estado?"selected":""}>${e}</option>`).join("")}</select></td></tr>`).join("");
+  document.querySelectorAll("#tbl select").forEach(s=>{s.onclick=e=>e.stopPropagation();s.onchange=e=>{const x=DB[+s.dataset.s];x.estado=s.value;
+    x.e=[1,/enviado|agendada|firmada/.test(s.value)?1:0,/agendada|firmada|consulta/.test(s.value)?1:0,/agendada|firmada/.test(s.value)?1:0];save();panel();}});
+  document.querySelectorAll("#tbl tr.click").forEach(tr=>tr.onclick=()=>openRec(DB[+tr.dataset.i]));
+}
+let VX=null;
+function openRec(x){$("modal").classList.add("on"); if(!VX)VX=makeViewer($("vModal")); build(VX,x);
+  $("tagModal").textContent=`${x.id} · ${TIPO[x.tipo]} · ${ACAB[x.acabado]}`; stages($("priceModal"),x.precio);
+  $("mInfo").innerHTML=`<span class="pill">${x.estado}</span><h3 style="margin-top:10px">${x.ent?x.ent+" · ":""}${x.ini} · ${x.urb}</h3>
+   <p><b>Pedido:</b> ${TIPO[x.tipo]} de ${(+x.ancho).toFixed(2)} × ${(+x.alto).toFixed(2)} m, acabado ${ACAB[x.acabado].toLowerCase()}, prioridad ${PRIO[x.prior].toLowerCase()}. Foto o plano: ${x.foto}.</p>
+   <p><b>Precio cerrado:</b> ${x.precio?soles(x.precio):"sin cotización registrada"}</p>
+   ${x.q?`<div class="q2">"${x.q}"</div><p><b>Lo que hizo:</b> ${x.hizo}</p>`:`<p class="foot">Sin entrevista registrada.</p>`}
+   <div class="btns"><button class="btn ghost" onclick="$('modal').classList.remove('on')">Cerrar</button></div>`;
+  setTimeout(()=>render(VX),30);}
+$("modal").onclick=e=>{if(e.target.id==="modal")$("modal").classList.remove("on")};
+$("csv").onclick=()=>{const h=["id","entrevista","tipo","ancho","alto","acabado","prioridad","foto","urbanizacion","precio","estado"];
+  const rows=DB.map(x=>[x.id,x.ent,TIPO[x.tipo],x.ancho,x.alto,ACAB[x.acabado],PRIO[x.prior],x.foto,x.urb,x.precio||"",x.estado]);
+  const b=new Blob(["﻿"+[h,...rows].map(r=>r.map(v=>`"${v}"`).join(";")).join("\n")],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="ambienta_registros.csv";a.click();};
+$("reset").onclick=()=>{DB=JSON.parse(JSON.stringify(SEED));save();panel();};
+$("tabC").onclick=()=>{$("vC").hidden=false;$("vP").hidden=true;$("tabC").classList.add("on");$("tabP").classList.remove("on");render(VM)};
+$("tabP").onclick=()=>{$("vC").hidden=true;$("vP").hidden=false;$("tabP").classList.add("on");$("tabC").classList.remove("on");panel()};
+upd();
+if(location.hash==="#panel")$("tabP").onclick();
+</script>
+</body>
+</html>
